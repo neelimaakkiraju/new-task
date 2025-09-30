@@ -1,18 +1,19 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "./index.css";
-import App from "./App";
 import { Provider } from "react-redux";
-import { store } from "./store";
-import { ThemeProvider } from "./context/ThemeContext";
+import { configureStore } from "@reduxjs/toolkit";
+import flowReducer from "./flowSlice";
+import App from "./App";
+import "./index.css";
+
+const store = configureStore({ reducer: { flow: flowReducer } });
 
 const root = ReactDOM.createRoot(document.getElementById("root")!);
 root.render(
-  <React.StrictMode>
-    <Provider store={store}>
-      <ThemeProvider>
-        <App />
-      </ThemeProvider>
-    </Provider>
-  </React.StrictMode>
+  <Provider store={store}>
+    <App />
+  </Provider>
 );
+
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
