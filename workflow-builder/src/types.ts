@@ -1,4 +1,26 @@
-import { Node, Edge } from "reactflow";
+interface User {
+    id: number;
+    username: string;
+    email: string;
+    isActive: boolean;
+}
 
-export type FlowNode = Node & { data: { label: string; status: string; type?: string; highlight?: boolean } };
-export type FlowEdge = Edge;
+const currentUser: User = {
+    id: 200,
+
+}
+
+myAsyncFun()
+  .then((result)=>{
+    console.log("success", result)
+  })
+
+  .catch((error)=>{
+    console.log("failure", error)
+  })
+
+
+
+const usememoFun = useMemo(()=>{
+    return results
+},[])
